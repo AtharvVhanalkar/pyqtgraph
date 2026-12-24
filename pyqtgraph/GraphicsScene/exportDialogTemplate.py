@@ -7,7 +7,6 @@ translate = QtCore.QCoreApplication.translate
 class Ui_Form(object):
     def setupUi(self, Form):
         Form.setObjectName("Form")
-        Form.resize(241, 367)
         Form.setWindowTitle(translate("Form", "Export"))
 
         self.gridLayout = QtWidgets.QGridLayout(Form)
@@ -45,6 +44,11 @@ class Ui_Form(object):
         self.paramTree.headerItem().setText(0, "1")
         self.paramTree.header().setVisible(False)
         self.gridLayout.addWidget(self.paramTree, 5, 0, 1, 3)
+
+        # Give the exporter options more room than the two selection lists.
+        self.gridLayout.setRowStretch(1, 1)
+        self.gridLayout.setRowStretch(3, 1)
+        self.gridLayout.setRowStretch(5, 2)
 
         self.copyBtn = QtWidgets.QPushButton(Form)
         self.copyBtn.setObjectName("copyBtn")

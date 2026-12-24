@@ -45,6 +45,11 @@ class ExportDialog(QtWidgets.QWidget):
             if isinstance(item, ViewBox) and isinstance(item.parentItem(), PlotItem):
                 item = item.parentItem()
             self.updateItemList(select=item)
+        if not self.shown and not self.testAttribute(QtCore.Qt.WidgetAttribute.WA_Resized):
+            # Start with a usable size, including space for the exporter options,
+            # capped to the available screen size.
+            size = self.sizeHint().expandedTo(QtCore.QSize(400, 600))
+            self.resize(size.boundedTo(self.screen().availableGeometry().size()))
         self.setVisible(True)
         self.activateWindow()
         self.raise_()
